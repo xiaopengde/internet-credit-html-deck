@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中国互联网信贷行业深度研究</title>
+  <style>
+    :root {
+      --scale: 1;
+      --bg: #eef2f7;
+      --paper: #f8fafc;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #667085;
+      --faint: #d8dee8;
+      --hairline: #e5eaf1;
+      --red: #b84237;
+      --red-soft: #f7e4e1;
+      --teal: #247c74;
+      --teal-soft: #dff1ee;
+      --blue: #2f5f9f;
+      --blue-soft: #e1eaf8;
+      --amber: #b77a22;
+      --amber-soft: #f3e6d1;
+      --green: #467d35;
+      --green-soft: #e3efd9;
+      --shadow: 0 22px 58px rgba(15, 23, 42, 0.12);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      letter-spacing: 0;
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .deck-shell {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .stage {
+      width: calc(1280px * var(--scale));
+      height: calc(720px * var(--scale));
+      position: relative;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--paper);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: var(--shadow);
+      display: none;
+      position: relative;
+      overflow: hidden;
+      transform: scale(var(--scale));
+      transform-origin: top left;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(47, 95, 159, 0.032) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(47, 95, 159, 0.026) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--blue) 42%, var(--teal));
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      padding: 36px 50px 32px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+    }
+
+    .kicker {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .headline {
+      margin: 6px 0 0;
+      font-size: 31px;
+      line-height: 1.16;
+      font-weight: 860;
+      letter-spacing: 0;
+      max-width: 920px;
+    }
+
+    .subhead {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      max-width: 820px;
+    }
+
+    .content-grid {
+      display: grid;
+      gap: 16px;
+      min-height: 0;
+      align-content: center;
+    }
+
+    .two-col {
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: start;
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .panel {
+      border: 1px solid var(--hairline);
+      background: var(--card);
+      border-radius: 4px;
+      padding: 16px 18px;
+      min-height: 0;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.035);
+    }
+
+    .panel.flat {
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+
+    .number {
+      font-family: var(--mono);
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      margin-top: 8px;
+    }
+
+    .mini-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--hairline);
+      background: var(--card);
+      border-radius: 4px;
+      padding: 14px 16px 12px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.035);
+    }
+
+    .mini-stat .label {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .mini-stat .value {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 850;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .mini-stat .foot {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--hairline);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .sparkline {
+      height: 28px;
+      margin-top: 12px;
+      display: flex;
+      align-items: end;
+      gap: 4px;
+    }
+
+    .sparkline span {
+      flex: 1;
+      height: var(--h);
+      min-height: 5px;
+      border-radius: 999px 999px 0 0;
+      background: currentColor;
+      opacity: 0.72;
+    }
+
+    .insight-band {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .insight-cell {
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+
+    .insight-cell strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .insight-cell p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .rule-row {
+      display: grid;
+      grid-template-columns: 138px 1fr 80px;
+      gap: 14px;
+      align-items: center;
+      border-bottom: 1px solid var(--hairline);
+      padding: 11px 0;
+    }
+
+    .rule-row:last-child {
+      border-bottom: 0;
+    }
+
+    .rule-row strong {
+      font-size: 13px;
+    }
+
+    .rule-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .hbar {
+      height: 8px;
+      border-radius: 999px;
+      background: #edf1f6;
+      overflow: hidden;
+    }
+
+    .hbar span {
+      display: block;
+      width: var(--w);
+      height: 100%;
+      background: currentColor;
+      border-radius: 999px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tag.red { color: var(--red); background: var(--red-soft); }
+    .tag.teal { color: var(--teal); background: var(--teal-soft); }
+    .tag.blue { color: var(--blue); background: var(--blue-soft); }
+    .tag.amber { color: var(--amber); background: var(--amber-soft); }
+    .tag.green { color: var(--green); background: var(--green-soft); }
+    .tag.gray { color: var(--muted); background: #eef0f3; }
+
+    .footer {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      color: #808894;
+      font-size: 10px;
+      line-height: 1.35;
+      border-top: 1px solid rgba(229, 234, 241, 0.9);
+      padding-top: 10px;
+    }
+
+    .page-num {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .progress {
+      position: fixed;
+      left: 24px;
+      right: 24px;
+      bottom: 12px;
+      height: 3px;
+      background: rgba(17, 19, 24, 0.10);
+      z-index: 20;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 10%;
+      background: var(--red);
+      transition: width 160ms ease;
+    }
+
+    .nav-help {
+      position: fixed;
+      right: 24px;
+      bottom: 22px;
+      z-index: 21;
+      color: rgba(17, 19, 24, 0.48);
+      font-size: 11px;
+      font-family: var(--mono);
+    }
+
+    .title-slide .slide-inner {
+      padding: 52px 60px 38px;
+      grid-template-rows: 1fr auto;
+    }
+
+    .title-mark {
+      width: 74px;
+      height: 74px;
+      border: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--ink);
+    }
+
+    .title-mark span {
+      background: var(--paper);
+    }
+
+    .title-mark span:nth-child(2) { background: var(--red); }
+    .title-mark span:nth-child(3) { background: var(--teal); }
+
+    .title-main {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 42px;
+      align-items: end;
+    }
+
+    .title-main h1 {
+      margin: 0;
+      font-size: 54px;
+      line-height: 1.04;
+      font-weight: 900;
+      letter-spacing: 0;
+      max-width: 820px;
+    }
+
+    .title-main p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+      margin: 18px 0 0;
+      max-width: 720px;
+    }
+
+    .phase-rail {
+      display: grid;
+      gap: 10px;
+    }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: center;
+      border-left: 3px solid var(--hairline);
+      padding: 8px 0 8px 14px;
+    }
+
+    .phase strong {
+      font-size: 15px;
+    }
+
+    .phase small {
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .phase.active {
+      border-left-color: var(--red);
+    }
+
+    .conclusion-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-content: center;
+    }
+
+    .conclusion {
+      padding: 16px;
+      border-top: 4px solid var(--hairline);
+      background: var(--card);
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 8px;
+      min-height: 188px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conclusion::after {
+      content: attr(data-num);
+      position: absolute;
+      right: 14px;
+      bottom: -8px;
+      font-family: var(--mono);
+      font-size: 52px;
+      font-weight: 900;
+      color: rgba(17, 19, 24, 0.045);
+      letter-spacing: -0.08em;
+    }
+
+    .conclusion:nth-child(1) { border-top-color: var(--red); }
+    .conclusion:nth-child(2) { border-top-color: var(--blue); }
+    .conclusion:nth-child(3) { border-top-color: var(--teal); }
+    .conclusion:nth-child(4) { border-top-color: var(--amber); }
+
+    .conclusion .idx {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    .conclusion h3 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .conclusion p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .chart-card {
+      position: relative;
+      min-height: 0;
+    }
+
+    .chart-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .chart-title strong {
+      font-size: 14px;
+    }
+
+    .axis-note {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .svg-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      fill: var(--muted);
+    }
+
+    .svg-value {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      fill: var(--ink);
+    }
+
+    .heatmap {
+      display: grid;
+      grid-template-columns: 1.05fr repeat(4, 0.9fr);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.03);
+    }
+
+    .heatmap > div {
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .heatmap > div:nth-child(5n) {
+      border-right: 0;
+    }
+
+    .heatmap .head {
+      background: #f3f6fa;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .heatmap .row-head {
+      font-weight: 800;
+      background: #fbfcfe;
+    }
+
+    .heat-high { background: var(--green-soft); color: var(--green); font-weight: 800; }
+    .heat-mid { background: var(--amber-soft); color: var(--amber); font-weight: 800; }
+    .heat-low { background: var(--red-soft); color: var(--red); font-weight: 800; }
+    .heat-neutral { background: #f1f3f5; color: var(--muted); font-weight: 800; }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 1.1fr repeat(4, 1fr);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.03);
+    }
+
+    .matrix > div {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      font-size: 12px;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+    }
+
+    .matrix > div:nth-child(5n) { border-right: 0; }
+    .matrix .head {
+      background: #f3f6fa;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 11px;
+    }
+    .matrix .row-head {
+      font-weight: 850;
+      background: #fbfcfe;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      align-content: center;
+    }
+
+    .event {
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 14px;
+      background: var(--card);
+      position: relative;
+      min-height: 225px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.03);
+    }
+
+    .event::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: -11px;
+      width: 10px;
+      height: 1px;
+      background: var(--hairline);
+    }
+
+    .event:first-child::before {
+      display: none;
+    }
+
+    .event .year {
+      font-family: var(--mono);
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .event h3 {
+      margin: 12px 0 8px;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .event p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .event .impact {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      height: 6px;
+      border-radius: 999px;
+      background: #eef0f3;
+      overflow: hidden;
+    }
+
+    .event .impact span {
+      display: block;
+      height: 100%;
+      width: var(--impact, 50%);
+      background: var(--red);
+      border-radius: 999px;
+    }
+
+    .map {
+      position: relative;
+      height: 100%;
+      min-height: 360px;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 0.5px), var(--hairline) calc(50% - 0.5px), var(--hairline) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(180deg, transparent calc(50% - 0.5px), var(--hairline) calc(50% - 0.5px), var(--hairline) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        var(--card);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.03);
+    }
+
+    .map .axis-x,
+    .map .axis-y {
+      position: absolute;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .map .axis-x.left { left: 16px; bottom: 12px; }
+    .map .axis-x.right { right: 16px; bottom: 12px; }
+    .map .axis-y.low { left: 14px; bottom: 40px; transform: rotate(-90deg); transform-origin: left bottom; }
+    .map .axis-y.high { left: 14px; top: 122px; transform: rotate(-90deg); transform-origin: left top; }
+
+    .bubble {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 76px;
+      padding: 9px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .bubble.red { border-color: rgba(196, 61, 50, 0.32); color: var(--red); background: #fff8f7; }
+    .bubble.teal { border-color: rgba(15, 125, 117, 0.32); color: var(--teal); background: #f7fcfb; }
+    .bubble.blue { border-color: rgba(54, 92, 154, 0.32); color: var(--blue); background: #f8fbff; }
+    .bubble.amber { border-color: rgba(183, 122, 20, 0.32); color: var(--amber); background: #fffaf0; }
+
+    .value-chain {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+      align-content: center;
+    }
+
+    .chain-node {
+      border: 1px solid var(--hairline);
+      background: var(--card);
+      border-radius: 4px;
+      padding: 14px;
+      min-height: 180px;
+      position: relative;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.03);
+    }
+
+    .chain-node::after {
+      content: "";
+      position: absolute;
+      right: -13px;
+      top: 50%;
+      width: 13px;
+      height: 1px;
+      background: var(--hairline);
+    }
+
+    .chain-node:last-child::after {
+      display: none;
+    }
+
+    .chain-node h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .chain-node p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .shift {
+      margin-top: 14px;
+      height: 10px;
+      border-radius: 999px;
+      background: #eef0f3;
+      overflow: hidden;
+    }
+
+    .shift span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--red);
+    }
+
+    .scenario {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-content: center;
+    }
+
+    .scenario-card {
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--card);
+      padding: 18px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 12px;
+      min-height: 210px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.03);
+    }
+
+    .scenario-card h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .scenario-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .strategy-list {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .strategy-item {
+      display: grid;
+      grid-template-columns: 94px 1fr;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--card);
+    }
+
+    .strategy-item strong {
+      font-size: 13px;
+    }
+
+    .strategy-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      margin-top: 16px;
+    }
+
+    @media print {
+      body {
+        overflow: visible;
+        background: #fff;
+      }
+
+      .deck-shell {
+        display: block;
+        padding: 0;
+        height: auto;
+      }
+
+      .stage {
+        width: 100vw;
+        height: auto;
+      }
+
+      .slide {
+        position: relative;
+        display: block !important;
+        width: 100vw;
+        height: 100vh;
+        transform: none;
+        page-break-after: always;
+        box-shadow: none;
+        border: 0;
+      }
+
+      .progress,
+      .nav-help {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck-shell" aria-live="polite">
+    <div class="stage">
+    <section class="slide title-slide active" data-title="封面">
+      <div class="slide-inner">
+        <div class="title-main">
+          <div>
+            <div class="title-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p class="kicker" style="margin-top: 34px;">China Internet Credit Research</p>
+            <h1>中国互联网信贷行业深度研究</h1>
+            <p>从高增长流量套利，到存量竞争、持牌化与合规运营能力竞争。</p>
+          </div>
+          <div class="phase-rail">
+            <div class="phase"><strong>2017-2020</strong><small>流量红利、联合贷扩张、现金贷高弹性</small></div>
+            <div class="phase"><strong>2021-2024</strong><small>平台金融整改、助贷责任边界重划</small></div>
+            <div class="phase active"><strong>2025-2026</strong><small>总行集中管理、费用约束、消保与自主风控</small></div>
+          </div>
+        </div>
+        <div class="footer">
+          <div>HTML strategic deck prototype · editable in browser</div>
+          <div class="page-num">01 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="核心结论">
+      <div class="slide-inner">
+        <header>
+          <div class="kicker">Executive Takeaways</div>
+          <h2 class="headline">行业没有消失，只是利润来源和主导权发生迁移</h2>
+          <p class="subhead">过去的核心能力是获客与资金杠杆；下一阶段的核心能力是合规风控、场景运营、资金协同和贷后精细化。</p>
+        </header>
+        <div class="content-grid">
+          <div class="mini-stat-grid">
+            <div class="mini-stat" style="color:var(--red);">
+              <div class="label">监管约束</div>
+              <div class="value">2025</div>
+              <div class="sparkline"><span style="--h:34%;"></span><span style="--h:48%;"></span><span style="--h:72%;"></span><span style="--h:86%;"></span></div>
+              <div class="foot">助贷新规进入执行期，费用和责任穿透。</div>
+            </div>
+            <div class="mini-stat" style="color:var(--blue);">
+              <div class="label">资金主导</div>
+              <div class="value">Bank</div>
+              <div class="sparkline"><span style="--h:42%;"></span><span style="--h:56%;"></span><span style="--h:64%;"></span><span style="--h:78%;"></span></div>
+              <div class="foot">银行从资金方回到风控、定价和合作主责。</div>
+            </div>
+            <div class="mini-stat" style="color:var(--teal);">
+              <div class="label">平台能力</div>
+              <div class="value">Ops</div>
+              <div class="sparkline"><span style="--h:62%;"></span><span style="--h:70%;"></span><span style="--h:58%;"></span><span style="--h:74%;"></span></div>
+              <div class="foot">场景、风控、贷后运营成为可持续收入来源。</div>
+            </div>
+            <div class="mini-stat" style="color:var(--amber);">
+              <div class="label">尾部出清</div>
+              <div class="value">↓</div>
+              <div class="sparkline"><span style="--h:78%;"></span><span style="--h:64%;"></span><span style="--h:48%;"></span><span style="--h:30%;"></span></div>
+              <div class="foot">小贷、高息现金贷和粗放助贷空间收缩。</div>
+            </div>
+          </div>
+          <div class="conclusion-grid">
+            <article class="conclusion" data-num="01">
+              <div class="idx">01</div>
+              <h3>增量扩张结束</h3>
+              <p>消费贷进入低速修复，居民杠杆和资产质量约束压低整体弹性。</p>
+            </article>
+            <article class="conclusion" data-num="02">
+              <div class="idx">02</div>
+              <h3>银行重新主导</h3>
+              <p>新规推动总行集中管理，银行不能只做资金方，平台不能只拿流量费。</p>
+            </article>
+            <article class="conclusion" data-num="03">
+              <div class="idx">03</div>
+              <h3>平台转向技术运营</h3>
+              <p>头部平台保留场景与数据优势，但收入结构需要从分发转向风控和服务。</p>
+            </article>
+            <article class="conclusion" data-num="04">
+              <div class="idx">04</div>
+              <h3>尾部继续出清</h3>
+              <p>小贷机构数量和余额收缩，高息尾部资产的利润池被监管与资金成本挤压。</p>
+            </article>
+          </div>
+          <div class="insight-band">
+            <div class="insight-cell"><strong>新阶段的竞争单位</strong><p>从“谁有流量”转为“谁能解释资产、承担责任、持续运营”。</p></div>
+            <div class="insight-cell"><strong>最值得跟踪</strong><p>综合融资成本、合作费用率、逾期表现和银行合作集中度。</p></div>
+            <div class="insight-cell"><strong>战略基调</strong><p>低速增长不是坏消息，坏消息是没有牌照和风控的增长。</p></div>
+          </div>
+        </div>
+        <div class="footer">
+          <div>结论页用于管理层快速对齐，不展开公司投资判断。</div>
+          <div class="page-num">02 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="市场规模">
+      <div class="slide-inner">
+        <header>
+          <div class="kicker">Market Size</div>
+          <h2 class="headline">消费信贷低速修复，小微信贷仍是政策支持主线</h2>
+          <p class="subhead">规模指标必须区分余额、发放额、促成额和表内/表外口径；十页版先用余额口径建立方向判断。</p>
+        </header>
+        <div class="content-grid two-col">
+          <div class="panel">
+            <div class="chart-title">
+              <strong>关键余额指标</strong>
+              <span class="axis-note">单位：万亿元 / 亿元</span>
+            </div>
+            <svg viewBox="0 0 520 300" role="img" aria-label="关键余额指标柱状图">
+              <line x1="54" y1="250" x2="486" y2="250" stroke="#d9dee5"/>
+              <line x1="54" y1="40" x2="54" y2="250" stroke="#d9dee5"/>
+              <g>
+                <rect x="92" y="112" width="58" height="138" fill="#dfe8f7"/>
+                <rect x="222" y="48" width="58" height="202" fill="#d9efec"/>
+                <rect x="352" y="210" width="58" height="40" fill="#f5dedb"/>
+                <text x="121" y="98" text-anchor="middle" class="svg-value">21.29</text>
+                <text x="251" y="34" text-anchor="middle" class="svg-value">36.09</text>
+                <text x="381" y="196" text-anchor="middle" class="svg-value">7229亿</text>
+                <text x="121" y="274" text-anchor="middle" class="svg-label">非房消费贷</text>
+                <text x="251" y="274" text-anchor="middle" class="svg-label">普惠小微</text>
+                <text x="381" y="274" text-anchor="middle" class="svg-label">小贷余额</text>
+              </g>
+              <text x="54" y="28" class="svg-label">2025Q3 官方口径</text>
+            </svg>
+          </div>
+          <div class="panel">
+            <div class="chart-title">
+              <strong>需求分化的战略含义</strong>
+              <span class="tag teal">结构性增长</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <div>
+                <div class="number" style="color:var(--blue);">+4.2%</div>
+                <div class="metric-label">非房消费性贷款余额同比，显示消费金融仍修复但弹性有限。</div>
+              </div>
+              <div>
+                <div class="number" style="color:var(--teal);">+12.2%</div>
+                <div class="metric-label">普惠小微贷款余额同比，仍是政策与银行资源倾斜方向。</div>
+              </div>
+              <div>
+                <div class="number" style="color:var(--red);">4863</div>
+                <div class="metric-label">全国小贷公司数量，机构继续收缩。</div>
+              </div>
+              <div>
+                <div class="number" style="color:var(--amber);">7229</div>
+                <div class="metric-label">全国小贷公司贷款余额，单位亿元。</div>
+              </div>
+            </div>
+            <div class="source-list">
+              <div><span class="tag gray">待刷新</span> 成稿前优先核验 2026Q1 或 2025Q4 最新央行口径。</div>
+              <div><span class="tag red">口径约束</span> 不把促成额、表内余额和助贷余额混作同一规模。</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <div>来源：人民银行《2025年三季度金融机构贷款投向统计报告》《2025年三季度小额贷款公司统计数据报告》。</div>
+          <div class="page-num">03 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="需求温度图">
+      <div class="slide-inner">
+        <header>
+          <div class="kicker">Demand Map</div>
+          <h2 class="headline">真正升温的是小微和场景内分期，现金贷弹性被压缩</h2>
+          <p class="subhead">需求不是均匀恢复，而是沿着政策友好度、资金成本和资产质量三条线重新排序。</p>
+        </header>
+        <div class="content-grid">
+          <div class="heatmap" aria-label="信贷需求温度图">
+            <div class="head">产品/场景</div><div class="head">增长空间</div><div class="head">监管友好度</div><div class="head">风控压力</div><div class="head">战略判断</div>
+            <div class="row-head">银行自营消费贷</div><div class="heat-mid">中</div><div class="heat-high">高</div><div class="heat-mid">中</div><div>修复型增长，银行自营优先。</div>
+            <div class="row-head">场景分期 / BNPL</div><div class="heat-high">高</div><div class="heat-mid">中</div><div class="heat-mid">中</div><div>依赖真实交易场景和客群质量。</div>
+            <div class="row-head">现金贷 / 循环贷</div><div class="heat-low">低</div><div class="heat-low">低</div><div class="heat-high">高</div><div>综合融资成本和消保压力最大。</div>
+            <div class="row-head">小微经营贷</div><div class="heat-high">高</div><div class="heat-high">高</div><div class="heat-mid">中</div><div>政策主线，但需要经营数据风控。</div>
+            <div class="row-head">技术服务 / 助贷</div><div class="heat-mid">中</div><div class="heat-neutral">分化</div><div class="heat-mid">中</div><div>从流量分发转向责任清晰的服务。</div>
+          </div>
+        </div>
+        <div class="footer">
+          <div>注：温度图为战略判断，不代表具体产品收益率预测。</div>
+          <div class="page-num">04 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="产品体系">
+      <div class="slide-inner">
+        <header>
+          <div class="kicker">Product System</div>
+          <h2 class="headline">产品体系从“现金贷中心”转向“场景、牌照、技术服务”三层结构</h2>
+          <p class="subhead">同一类客群可以被多种产品承接，但监管容忍度、盈利弹性和资本约束差异很大。</p>
+        </header>
+        <div class="content-grid">
+          <div class="matrix">
+            <div class="head">产品形态</div><div class="head">资金与牌照</div><div class="head">收益来源</div><div class="head">增长空间</div><div class="head">风险敏感点</div>
+            <div class="row-head">信用卡 / 银行消费贷</div><div>银行表内或消金承接</div><div>利息、手续费</div><div><span class="tag blue">稳健</span></div><div>客群下沉与资产质量</div>
+            <div class="row-head">场景分期 / BNPL</div><div>银行、消金、平台合作</div><div>交易转化、服务费、利息</div><div><span class="tag teal">结构性</span></div><div>真实交易、价格披露</div>
+            <div class="row-head">现金贷 / 循环贷</div><div>消金、小贷、银行合作</div><div>利息、助贷服务费</div><div><span class="tag red">受限</span></div><div>高息、催收、共债</div>
+            <div class="row-head">小微经营贷</div><div>银行与普惠政策资源</div><div>利息、风控服务</div><div><span class="tag green">较强</span></div><div>经营真实性与周期波动</div>
+            <div class="row-head">助贷 / 技术服务</div><div>银行主责、平台协同</div><div>技术服务费、风控服务费</div><div><span class="tag amber">重构</span></div><div>自主风控、费用上限、名单制</div>
+          </div>
+        </div>
+        <div class="footer">
+          <div>判断：产品名称不重要，关键是资金来源、风控责任、定价披露和资本占用。</div>
+          <div class="page-num">05 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="监管主线">
+      <div class="slide-inner">
+        <header>
+          <div class="kicker">Regulatory Arc</div>
+          <h2 class="headline">监管从“堵漏洞”进入“重分配责任”的阶段</h2>
+          <p class="subhead">2025 助贷新规的核心不是单点限制，而是把获客、风控、定价、增信和消保责任重新写清楚。</p>
+        </header>
+        <div class="content-grid">
+          <div class="timeline">
+            <article class="event" style="--impact:46%;">
+              <div class="year">2018-2020</div>
+              <h3>P2P 出清</h3>
+              <p>非持牌信用中介模式退出主流市场，风险处置成为监管主线。</p>
+              <div class="impact"><span></span></div>
+            </article>
+            <article class="event" style="--impact:54%;">
+              <div class="year">2020</div>
+              <h3>互联网贷款办法</h3>
+              <p>商业银行互联网贷款纳入明确规则，联合贷和助贷边界被重画。</p>
+              <div class="impact"><span></span></div>
+            </article>
+            <article class="event" style="--impact:66%;">
+              <div class="year">2021-2024</div>
+              <h3>平台金融整改</h3>
+              <p>平台金融业务从规模优先转向持牌经营、资本约束和消保整改。</p>
+              <div class="impact"><span></span></div>
+            </article>
+            <article class="event" style="--impact:84%;">
+              <div class="year">2025</div>
+              <h3>助贷新规</h3>
+              <p>总行集中管理、合作机构准入、费用与综合融资成本披露成为重点。</p>
+              <div class="impact"><span></span></div>
+            </article>
+            <article class="event" style="--impact:72%;">
+              <div class="year">2026+</div>
+              <h3>执行期</h3>
+              <p>差异将体现在银行合作集中度、资产质量和平台服务费率上。</p>
+              <div class="impact"><span></span></div>
+            </article>
+          </div>
+        </div>
+        <div class="footer">
+          <div>来源：国务院公报《国家金融监督管理总局关于加强商业银行互联网助贷业务管理提升金融服务质效的通知》，2025年10月1日起施行。</div>
+          <div class="page-num">06 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="商业模式">
+      <div class="slide-inner">
+        <header>
+          <div class="kicker">Business Model</div>
+          <h2 class="headline">未来更优的模式，是收益与责任能够被监管看清的模式</h2>
+          <p class="subhead">轻资本不等于轻责任；平台、银行、增信机构之间的经济利益和风险承担需要可追溯。</p>
+        </header>
+        <div class="content-grid">
+          <div class="matrix">
+            <div class="head">模式</div><div class="head">资金来源</div><div class="head">风控责任</div><div class="head">资本占用</div><div class="head">监管风险</div>
+            <div class="row-head">自营放贷</div><div>自有资金 / 同业资金</div><div>平台或持牌主体</div><div>高</div><div><span class="tag amber">中高</span></div>
+            <div class="row-head">联合贷</div><div>银行 + 平台</div><div>共同承担但需穿透</div><div>中</div><div><span class="tag amber">中高</span></div>
+            <div class="row-head">银行主导助贷</div><div>银行表内</div><div>银行自主风控主责</div><div>银行高 / 平台低</div><div><span class="tag teal">可控</span></div>
+            <div class="row-head">持牌消金承接</div><div>消金公司</div><div>持牌机构主责</div><div>中高</div><div><span class="tag blue">较稳</span></div>
+            <div class="row-head">技术服务输出</div><div>合作机构资金</div><div>边界清晰的服务责任</div><div>低</div><div><span class="tag green">较低</span></div>
+          </div>
+        </div>
+        <div class="footer">
+          <div>注：监管风险为相对判断，实际取决于费用结构、客群质量、增信安排和合作集中度。</div>
+          <div class="page-num">07 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="玩家格局">
+      <div class="slide-inner">
+        <header>
+          <div class="kicker">Competitive Landscape</div>
+          <h2 class="headline">头部平台仍有场景优势，但牌照和资金能力决定议价权</h2>
+          <p class="subhead">十页版先看定位地图，完整报告再展开逐家公司资产规模、资金合作、客群和战略走向。</p>
+        </header>
+        <div class="content-grid two-col">
+          <div class="map">
+            <div class="axis-x left">弱场景</div>
+            <div class="axis-x right">强场景</div>
+            <div class="axis-y low">弱牌照 / 资金</div>
+            <div class="axis-y high">强牌照 / 资金</div>
+            <div class="bubble red" style="left:72%; top:24%;">蚂蚁 / 蚂蚁消金</div>
+            <div class="bubble teal" style="left:68%; top:36%;">京东科技</div>
+            <div class="bubble blue" style="left:56%; top:26%;">微众 / 腾讯生态</div>
+            <div class="bubble amber" style="left:47%; top:52%;">度小满</div>
+            <div class="bubble" style="left:39%; top:60%;">奇富科技</div>
+            <div class="bubble" style="left:34%; top:68%;">乐信 / 信也</div>
+            <div class="bubble blue" style="left:28%; top:22%;">头部银行 / 消金</div>
+          </div>
+          <div class="panel">
+            <div class="chart-title">
+              <strong>格局判断</strong>
+              <span class="tag gray">定位地图</span>
+            </div>
+            <div class="strategy-list">
+              <div class="strategy-item"><strong>头部平台</strong><p>保留场景、风控和运营能力，但需要接受更低的资金方让利空间。</p></div>
+              <div class="strategy-item"><strong>银行 / 消金</strong><p>监管责任上升，同时获得合作筛选、定价和资产质量管理的主动权。</p></div>
+              <div class="strategy-item"><strong>独立助贷</strong><p>从规模促成转向可解释风控、贷后管理和细分客群服务。</p></div>
+              <div class="strategy-item"><strong>尾部小贷</strong><p>牌照价值下降，若缺少场景和风控能力，退出压力继续增加。</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <div>注：公司位置为战略示意，不代表资产规模排名；上市公司披露数据需在完整成稿前逐项核验。</div>
+          <div class="page-num">08 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="利润池迁移">
+      <div class="slide-inner">
+        <header>
+          <div class="kicker">Profit Pool Shift</div>
+          <h2 class="headline">高息尾部利润池收缩，资金与合规侧议价权上升</h2>
+          <p class="subhead">价值链上的收益不再只由获客流量决定，而由“谁能承担合规责任、谁能管理资产质量”决定。</p>
+        </header>
+        <div class="content-grid">
+          <div class="value-chain">
+            <article class="chain-node">
+              <span class="tag red">收缩</span>
+              <h3>高息获客与尾部资产</h3>
+              <p>综合融资成本、费用披露和消保压力压缩尾部现金贷利润。</p>
+              <div class="shift"><span style="width:28%;"></span></div>
+            </article>
+            <article class="chain-node">
+              <span class="tag teal">保留</span>
+              <h3>平台场景与风控</h3>
+              <p>头部平台仍有真实交易、用户触点和模型迭代优势。</p>
+              <div class="shift"><span style="width:58%; background:var(--teal);"></span></div>
+            </article>
+            <article class="chain-node">
+              <span class="tag blue">上升</span>
+              <h3>银行资金与合规</h3>
+              <p>总行集中管理强化银行对合作机构、定价和资产质量的主导权。</p>
+              <div class="shift"><span style="width:76%; background:var(--blue);"></span></div>
+            </article>
+            <article class="chain-node">
+              <span class="tag amber">分化</span>
+              <h3>担保、征信、催收</h3>
+              <p>隐性增信和粗放催收受压，合规数据服务和贷后系统价值上升。</p>
+              <div class="shift"><span style="width:48%; background:var(--amber);"></span></div>
+            </article>
+          </div>
+          <div class="insight-band">
+            <div class="insight-cell"><strong>利润池左移</strong><p>获客分发的单点利润下降，资产定价和资金组织更重要。</p></div>
+            <div class="insight-cell"><strong>责任上移</strong><p>银行和持牌消金要证明自主风控，不再只买平台资产。</p></div>
+            <div class="insight-cell"><strong>服务细分</strong><p>征信、贷后、催收和法诉系统从成本项转向运营能力。</p></div>
+          </div>
+        </div>
+        <div class="footer">
+          <div>价值链：平台、银行、消金、小贷、担保/保险、征信/数据、催收/法诉、ABS/资金市场。</div>
+          <div class="page-num">09 / 10</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="情景与建议">
+      <div class="slide-inner">
+        <header>
+          <div class="kicker">Scenarios & Strategy</div>
+          <h2 class="headline">未来三到五年，胜负手是合规成本下的资产质量和运营效率</h2>
+          <p class="subhead">基准情景下行业不会重新高增长，但头部机构可以通过场景、小微、技术服务获得结构性机会。</p>
+        </header>
+        <div class="content-grid two-col">
+          <div class="scenario">
+            <article class="scenario-card">
+              <span class="tag blue">基准</span>
+              <h3>低速增长</h3>
+              <ul>
+                <li>强监管常态化</li>
+                <li>头部集中度提升</li>
+                <li>平台服务费率承压</li>
+              </ul>
+            </article>
+            <article class="scenario-card">
+              <span class="tag teal">乐观</span>
+              <h3>结构扩张</h3>
+              <ul>
+                <li>消费刺激见效</li>
+                <li>小微政策延续</li>
+                <li>场景分期恢复</li>
+              </ul>
+            </article>
+            <article class="scenario-card">
+              <span class="tag red">压力</span>
+              <h3>利润压缩</h3>
+              <ul>
+                <li>资产质量恶化</li>
+                <li>综合成本压降</li>
+                <li>合作费用受限</li>
+              </ul>
+            </article>
+          </div>
+          <div class="panel">
+            <div class="chart-title">
+              <strong>行动建议</strong>
+              <span class="tag amber">3类机构</span>
+            </div>
+            <div>
+              <div class="rule-row" style="color:var(--teal);"><strong>互联网平台</strong><p>流量分发 → 合规风控、场景经营、贷后运营和技术服务。</p><div class="hbar"><span style="--w:78%;"></span></div></div>
+              <div class="rule-row" style="color:var(--blue);"><strong>银行 / 消金</strong><p>强化自主风控和总行集中管理，减少单一平台依赖。</p><div class="hbar"><span style="--w:86%;"></span></div></div>
+              <div class="rule-row" style="color:var(--red);"><strong>尾部助贷 / 小贷</strong><p>压缩高息产品，转向真实细分场景，或主动退出低质量资产。</p><div class="hbar"><span style="--w:42%;"></span></div></div>
+              <div class="rule-row" style="color:var(--amber);"><strong>观察指标</strong><p>政策执行、资产质量、综合融资成本、平台合作集中度。</p><div class="hbar"><span style="--w:64%;"></span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer">
+          <div>结论：行业主线不是消失，而是从规模竞赛转向合规、风控和运营效率竞赛。</div>
+          <div class="page-num">10 / 10</div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="nav-help">← / → navigate · P print</div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const progressBar = document.getElementById("progressBar");
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      document.title = `${String(current + 1).padStart(2, "0")} · ${slides[current].dataset.title}`;
+    }
+
+    function fitDeck() {
+      const scale = Math.min((window.innerWidth - 48) / 1280, (window.innerHeight - 48) / 720, 1);
+      document.documentElement.style.setProperty("--scale", String(Math.max(scale, 0.2)));
+    }
+
+    function next() {
+      showSlide(current + 1);
+    }
+
+    function prev() {
+      showSlide(current - 1);
+    }
+
+    window.addEventListener("keydown", (event) => {
+      if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+        event.preventDefault();
+        next();
+      }
+      if (["ArrowLeft", "PageUp", "Backspace"].includes(event.key)) {
+        event.preventDefault();
+        prev();
+      }
+      if (event.key.toLowerCase() === "p") {
+        window.print();
+      }
+    });
+
+    window.addEventListener("click", (event) => {
+      const midpoint = window.innerWidth / 2;
+      if (event.clientX > midpoint) {
+        next();
+      } else {
+        prev();
+      }
+    });
+
+    window.addEventListener("resize", fitDeck);
+    fitDeck();
+    showSlide(0);
+  </script>
+</body>
+</html>
